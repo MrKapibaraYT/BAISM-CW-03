@@ -13,7 +13,11 @@ data class CharacterUiState(
     val isLoading: Boolean = false,
     val characters: List<Morty> = emptyList(),
     val selectedCharacter: Morty? = null,
-    val error: String? = null
+    val error: String? = null,
+    val currentPage: Int = 1,
+    val totalPages: Int = 1,
+    val hasPrev: Boolean = false,
+    val hasNext: Boolean = false
 )
 
 class MortyViewModel : ViewModel() {
@@ -21,17 +25,22 @@ class MortyViewModel : ViewModel() {
     var uiState by mutableStateOf(CharacterUiState())
         private set
 
-    fun loadCharacters() {
+    fun loadCharacters(page: Int = 1) {
         viewModelScope.launch {
             uiState = uiState.copy(
                 isLoading = true,
                 error = null
             )
             try {
-                val response = RetrofitModule.api.getCharacters(page = 1)
+                val response = RetrofitModule.api.getCharacters(page)
                 uiState = uiState.copy(
                     isLoading = false,
-                    characters = response.results
+                    characters = response.results,
+                    currentPage = page,
+                    totalPages = response.info.pages,
+                    hasPrev = response.info.prev != null,
+                    hasNext = response.info.next != null,
+
                 )
             } //try
             catch (
@@ -44,6 +53,18 @@ class MortyViewModel : ViewModel() {
 
         }//launch
     } //loadCharacters
+
+    fun loadNextPage() {
+        if (uiState.hasNext && !uiState.isLoading) {
+            loadCharacters(uiState.currentPage + 1)
+        }
+    }//loadNextPage
+
+    fun loadPrevPage() {
+        if(uiState.hasPrev && !uiState.isLoading) {
+            loadCharacters(uiState.currentPage - 1)
+        }
+    }//loadPrevPage
 
     fun loadCharacter(id: Int) {
         viewModelScope.launch {
