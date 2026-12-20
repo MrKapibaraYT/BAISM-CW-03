@@ -1,5 +1,6 @@
 package com.example.baism_cw_03.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -21,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.baism_cw_03.data.model.Morty
@@ -36,34 +39,40 @@ fun HomeScreen(
     val id = idText.toIntOrNull()
 
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
             .padding(16.dp),
     ) {
-        Button(
-            onClick = { viewModel.loadCharacters() }
-        ) {
-            Text("Show all characters")
-        }//Button
-
-        Spacer(Modifier.height(9.dp))
+        IDTextField(
+            value = idText,
+            onValueChange = { idText = it },
+            modifier = Modifier.weight(2.0f),
+        )
+        Spacer(Modifier.height(4.dp))
 
         Row(
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            IDTextField(
-                value = idText,
-                onValueChange = { idText = it },
-                modifier = Modifier.weight(2.0f),
-            )
-            Spacer(Modifier.height(7.dp))
 
             Button(
                 onClick = { id?.let { viewModel.loadCharacter(it) }},
                 enabled = id != null,
             ) {
-                Text("Show specific character")
+                Text("Pokaż postać", maxLines = 1, softWrap = false)
             }//Button
         }//Row
+        Spacer(Modifier.height(4.dp))
+
+        Column (
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Button(
+                onClick = { viewModel.loadCharacters() }
+            ) {
+                Text("Pobierz wszystkie postacie")
+            }//Button
+        }//Column button
+
         Spacer(Modifier.height(8.dp))
 
         if (state.isLoading) {
