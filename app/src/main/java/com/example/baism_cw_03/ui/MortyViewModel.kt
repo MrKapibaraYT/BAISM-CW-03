@@ -48,7 +48,7 @@ class MortyViewModel : ViewModel() {
             ) {
                 uiState = uiState.copy(
                     isLoading = false,
-                    error = e.message ?: "Nieznany błąd"
+                    error = e.message ?: "Unknown error"
                 ) } //catch
 
         }//launch
@@ -83,7 +83,7 @@ class MortyViewModel : ViewModel() {
             catch (e : Exception) {
                 uiState = uiState.copy(
                     isLoading = false,
-                    error = e.message ?: "Nieznany błąd"
+                    error = e.message ?: "Unknown error"
                 ) }//catch
         }//launch
     }//loadcharacter
