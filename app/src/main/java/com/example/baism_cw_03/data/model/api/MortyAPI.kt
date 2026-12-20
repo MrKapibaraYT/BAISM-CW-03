@@ -13,4 +13,7 @@ interface MortyAPI {
 
     @GET("character/{id}")
     suspend fun getCharacter(@Path("id") id: Int): Morty
+
+    @GET("character/avatar/{id}.jpeg")
+    suspend fun getAvatar(@Path("id") id: Int): Morty
 }
