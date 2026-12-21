@@ -1,16 +1,20 @@
 package com.example.baism_cw_03.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,22 +43,19 @@ fun HomeScreen(
         modifier = modifier.fillMaxSize()
             .padding(16.dp),
     ) {
+        IDTextField(
+            value = idText,
+            onValueChange = { idText = it },
+            modifier = Modifier.weight(2.0f),
+        )
         Button(
             onClick = { viewModel.loadCharacters() }
         ) {
             Text("Show all characters")
         }//Button
-
-        Spacer(Modifier.height(9.dp))
-
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IDTextField(
-                value = idText,
-                onValueChange = { idText = it },
-                modifier = Modifier.weight(2.0f),
-            )
             Spacer(Modifier.height(7.dp))
 
             Button(
@@ -67,7 +68,7 @@ fun HomeScreen(
         Spacer(Modifier.height(8.dp))
 
         if (state.isLoading) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            CircularProgressIndicator(modifier = Modifier.padding(all = 30.dp))
         }
 
         state.error?.let {
@@ -89,6 +90,25 @@ fun HomeScreen(
                 )
             }//items
         }//LazyColumn
+
+        Row(
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            Button(
+                onClick = { viewModel.loadPrevPage() },
+                enabled = state.hasPrev
+            ) {
+                Text("Back")
+            }
+            Spacer(modifier = Modifier.width(5.dp))
+
+            Button(
+                onClick = { viewModel.loadNextPage() },
+                enabled = state.hasNext
+            ) {
+                Text("Next")
+            }
+        }
     }//Column
 }//HomeScreen
 
